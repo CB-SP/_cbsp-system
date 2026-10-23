@@ -1,0 +1,61 @@
+:root {
+
+    /*PALETA*/
+    --primary: #0b1c30;
+    --secondary: #131b2e;
+    --accent: #0051d5;
+    --accent-h: #316bf3;
+    --foreground: #dce9ff;
+    --foreground-h: #eff4ff;
+    --t: #DBE1FF;
+    --background: #fff;
+    --background-B: #f8f9ff;
+    --muted: #76777d;
+    --text: #45464d;
+    --border: #C6C6CD;
+    --destructive: #e23636;
+    --success: #069669;
+    
+    --gradient: linear-gradient(135deg, #131B2E , #132750);
+
+    /*TIPOGRAFIA*/
+    --font: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+
+
+    /*TOKENS de TAMANHO*/
+    /*Text Size--*/
+    --text-xs: 12px;
+    --text-sm: 14px;
+    --text-md: 16px;
+    --text-xm: 1.05rem;
+    --text-lg: 18px;
+    --text-xl: 20px;
+    --text-2xl: 24px;
+    --text-3xl: 28px;
+
+    /*Spacing*/
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 12px;
+    --space-lg: 16px;
+    --space-xl: 24px;
+    --space-2xl: 32px;
+    --space-3xl: 48px;
+
+    /*Border Radius*/
+    --radius-xs: 6px;
+    --radius-sm: 8px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    --radius-full: 9999px;
+
+    /*Text Weigth*/
+    --weight-lg: lighter;
+    --weight-nl: normal;
+    --weight-nl1: 300;
+    --weight-sb: 400;
+    --weight-bd: 500;
+    --weight-br: bold;
+
+}

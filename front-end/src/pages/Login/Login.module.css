@@ -1,0 +1,140 @@
+.loginSection {
+
+    @media screen and (max-width: 990px) {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 90vw;
+        height: 600px;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 2px 2px 20px rgba(0, 0, 0, .09);
+        border-radius: var(--radius-sm);
+        overflow: hidden;
+        overflow-y: auto;
+    }
+
+    @media screen and (min-width: 991px) {
+
+        width: 50vw;
+        height: 500px;
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        display: flex;
+        box-shadow: 2px 2px 20px rgba(0, 0, 0, .09);
+        border-radius: var(--radius-sm);
+        overflow: hidden;
+    }
+
+    .gradientArea {
+
+        @media screen and (max-width: 990px) {
+            background-image: var(--gradient);
+            padding: 1rem;
+            color: var(--background);
+            display: flex;
+        }
+
+        @media screen and (min-width: 991px) {
+            background-image: var(--gradient);
+            width: 50%;
+            padding: 1.5rem;
+            color: var(--background);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .descArea {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+
+            .logoSystem span{
+                color: #87A8EC;
+            }
+        }
+
+        .cardsArea {
+            @media screen and (max-width: 990px) {
+                display: none;
+            }
+
+            @media screen and (min-width: 991px) {
+                display: flex;
+                flex-direction: column;
+                gap: 5px;
+
+                h5 {
+                    color: #87A8EC;
+                }
+
+                .cards {
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 5px;
+
+                    .card {
+                        background-color: #dce9ff0e;
+                        padding: 5px;
+                        width: 165px;
+                        height: 60px;
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+                        border-radius: var(--radius-xs);
+                    }
+                }
+            }
+        }
+    }
+
+    .formArea {
+
+        @media screen and (max-width: 990px) {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+
+        }
+
+        @media screen and (min-width: 991px) {
+            width: 50%;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        hr {
+            background-color: #DCE9FF;
+            height: .5px;
+            border: none;
+        }
+
+
+        .inputs {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+
+            .passInput{
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                border: 1px solid var(--border);
+            }
+        }
+
+        .obsInfo {
+            background-color: #1653bd12;
+            padding: 1rem;
+            font-size: var(--text-sm);
+            border-radius: var(--radius-sm);
+        }
+    }
+}

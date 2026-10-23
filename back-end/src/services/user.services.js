@@ -1,0 +1,43 @@
+import AppError from "../errors/AppError.js"
+import * as repositories from "../repositories/user.repositories.js"
+import bcrypt from "bcrypt"
+//import { randomUUID } from "node:crypto"
+import jwt from "jsonwebtoken"
+import { JWT_SECRET } from "../config/config.js"
+
+export const login = async (data) => {
+    const { email, password } = data
+
+    const user = await repositories.findByEmail(email)
+
+    if (!user) {
+        throw new AppError("Usuário não encontrado", 400)
+    }
+
+    const { id, name, role, hash } = user
+
+    const isPasswordValid = await bcrypt.compare(password, hash)
+
+    if (!isPasswordValid) {
+        throw new AppError("Usuário ou password incorrecta", 401)
+    }
+
+    const token = jwt.sign(
+        { id, name, role },
+        JWT_SECRET,
+        { expiresIn: "15m"}
+    )
+
+    return token
+}
+
+/*export const register = async (data) => {
+    const { name, surname, email, password, role, type } = data
+    const id = randomUUID()
+
+    const hash = await bcrypt.hash(password, 10)
+
+    const user = await repositories.register(id, name, surname, email, hash, role, type)
+
+    return user
+}*/

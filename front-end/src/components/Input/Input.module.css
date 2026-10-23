@@ -1,0 +1,22 @@
+.input {
+    width: 100%;
+    height: 40px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xs);
+    padding: .5rem;
+    outline: 1px solid transparent;
+
+    &:focus {
+        border: 1px solid var(--border);
+        outline-color: #0051D5;
+    }
+}
+
+.input:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px #fff inset;
+}
+
+.erro{
+    color: var(--destructive);
+    font-size: var(--text-xs);
+}

@@ -1,0 +1,21 @@
+{
+  "name": "back-end",
+  "version": "1.0.0",
+  "description": "REST API do sistema da CBSP",
+  "main": "../back-end/src/server.js",
+  "scripts": {
+    "dev": "node --watch ../back-end/src/server.js"
+  },
+  "keywords": [],
+  "author": "Kelson de Sousa",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "dotenv": "^18.0.4",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "mysql2": "^3.24.4",
+    "zod": "^4.6.5"
+  }
+}

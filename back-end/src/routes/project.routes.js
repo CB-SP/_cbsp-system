@@ -1,0 +1,15 @@
+import { Router } from "express"
+import asyncHandler from "../utils/asyncHandler.js"
+import * as controllers from "../controllers/project.controllers.js"
+import authenticationMiddlware from "../middlewares/authenticationMiddleware.js"
+import authorizationMiddleware from "../middlewares/authorizationMiddleware.js"
+
+const router = Router()
+
+router.post("/create", authenticationMiddlware, authorizationMiddleware(["admin", "technical"]),  asyncHandler(controllers.create))
+router.get("/all", authenticationMiddlware, authorizationMiddleware(["admin", "techinal"]), asyncHandler(controllers.getAll))
+router.patch("/update/:id", authenticationMiddlware, authorizationMiddleware(["admin", "techinal"]), asyncHandler(controllers.update))
+router.delete("/delete/:id", authenticationMiddlware, authorizationMiddleware(["admin", "techinal"]), asyncHandler(controllers.drop))
+router.put("/status-update/:id", authenticationMiddlware, authorizationMiddleware(["admin", "techinal"]), asyncHandler(controllers.status_update))
+
+export default router

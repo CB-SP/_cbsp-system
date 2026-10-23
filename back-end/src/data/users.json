@@ -1,0 +1,74 @@
+[
+  {
+    "id": "550e8400-e29b-41d4-a716-446655440001",
+    "avatar": null,
+    "name": "Kelson",
+    "surname": "de Sousa",
+    "email": "kelson@cbsp.ao",
+    "password": "$2b$10$exampleHashedPassword001",
+    "role": "admin",
+    "type": "co-founder",
+    "invited_at": null,
+    "removed_at": null
+  },
+  {
+    "id": "550e8400-e29b-41d4-a716-446655440002",
+    "avatar": null,
+    "name": "Sérgio",
+    "surname": "Manuel",
+    "email": "sergio@cbsp.ao",
+    "password": "$2b$10$exampleHashedPassword002",
+    "role": "technical",
+    "type": "co-founder",
+    "invited_at": null,
+    "removed_at": null
+  },
+  {
+    "id": "550e8400-e29b-41d4-a716-446655440003",
+    "avatar": null,
+    "name": "Gabriela",
+    "surname": "Cossengue",
+    "email": "gabriela@cbsp.ao",
+    "password": "$2b$10$exampleHashedPassword003",
+    "role": "financial",
+    "type": "co-founder",
+    "invited_at": null,
+    "removed_at": null
+  },
+  {
+    "id": "550e8400-e29b-41d4-a716-446655440004",
+    "avatar": null,
+    "name": "Iris",
+    "surname": "Maria",
+    "email": "iris@cbsp.ao",
+    "password": "$2b$10$exampleHashedPassword004",
+    "role": "administrative",
+    "type": "employee",
+    "invited_at": "2026-09-01T09:00:00Z",
+    "removed_at": null
+  },
+  {
+    "id": "550e8400-e29b-41d4-a716-446655440005",
+    "avatar": null,
+    "name": "Keyson",
+    "surname": "Pedro",
+    "email": "keyson@cbsp.ao",
+    "password": "$2b$10$exampleHashedPassword005",
+    "role": "commercial",
+    "type": "co-founder",
+    "invited_at": null,
+    "removed_at": null
+  },
+  {
+    "id": "550e8400-e29b-41d4-a716-446655440006",
+    "avatar": null,
+    "name": "Ivandro",
+    "surname": "José",
+    "email": "ivandro@cbsp.ao",
+    "password": "$2b$10$exampleHashedPassword006",
+    "role": "marketer",
+    "type": "employee",
+    "invited_at": "2026-09-05T10:00:00Z",
+    "removed_at": null
+  }
+]
