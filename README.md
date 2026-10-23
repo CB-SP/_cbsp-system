@@ -106,6 +106,7 @@ Criar um sistema que integre todas as áreas da empresa em módulos e permita ge
     │   └── vite.config.js
     │
     ├── .gitatributes
+    ├── .gitignore
     ├── .LICENSE
     └── README.md
 ```
