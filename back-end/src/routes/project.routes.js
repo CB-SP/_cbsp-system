@@ -11,5 +11,6 @@ router.get("/all", authenticationMiddlware, authorizationMiddleware(["admin", "t
 router.patch("/update/:id", authenticationMiddlware, authorizationMiddleware(["admin", "techinal"]), asyncHandler(controllers.update))
 router.delete("/delete/:id", authenticationMiddlware, authorizationMiddleware(["admin", "techinal"]), asyncHandler(controllers.drop))
 router.put("/status-update/:id", authenticationMiddlware, authorizationMiddleware(["admin", "techinal"]), asyncHandler(controllers.status_update))
+router.get("/completed-projects", authenticationMiddlware, authorizationMiddleware(["admin", "techinal"]), asyncHandler(controllers.getCompletedProjects))
 
 export default router
