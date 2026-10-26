@@ -43,3 +43,11 @@ export const status_update = async (status, project_id, user_id) => {
 
     return project.affectedRows
 }
+
+export const getCompletedProjects = async () => {
+    const [completed_projects] = await pool.execute(
+        "SELECT bin_to_uuid(id) AS id, project_name, registered_at, start_date, end_date, category, description FROM projects WHERE status = 'completed' ORDER BY 'project_name'"
+    )
+
+    return completed_projects
+}

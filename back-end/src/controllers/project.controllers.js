@@ -61,3 +61,13 @@ export const status_update = async (req, res) => {
         "data": project_status_update
     })
 }
+
+export const getCompletedProjects = async (req, res) => {
+    const completed_projects = await services.getCompletedProjects()
+
+    res.status(200).json({
+        "success": true,
+        "message": "Todos os projectos concluídos",
+        "data": completed_projects
+    })
+}
