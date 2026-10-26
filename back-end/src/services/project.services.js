@@ -75,3 +75,9 @@ export const status_update = async (data, project_id, user_id) => {
         "status": status
     }
 }
+
+export const getCompletedProjects = async () => {
+    const completed_projects = await repositories.getCompletedProjects()
+
+    return completed_projects
+}
