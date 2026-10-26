@@ -5,8 +5,8 @@ import bcrypt from "bcrypt"
 import jwt from "jsonwebtoken"
 import { JWT_SECRET } from "../config/config.js"
 
-export const login = async (data) => {
-    const { email, password } = data
+export const login = async (credentials) => {
+    const { email, password } = credentials
 
     const user = await repositories.findByEmail(email)
 
@@ -16,9 +16,9 @@ export const login = async (data) => {
 
     const { id, name, role, hash } = user
 
-    const isPasswordValid = await bcrypt.compare(password, hash)
+    const is_password_valid = await bcrypt.compare(password, hash)
 
-    if (!isPasswordValid) {
+    if (!is_password_valid) {
         throw new AppError("Usuário ou password incorrecta", 401)
     }
 
