@@ -1,3 +1,5 @@
+//########## USER DTOS ##########
+
 export const loginDto = (data) => {
     const { email, password } = data
 
@@ -19,6 +21,8 @@ export const loginDto = (data) => {
         "type": type
     }
 }*/
+
+//########## PROJECT DTOS ##########
 
 export const createProjectDto = (data) => {
     const { project_name, start_date, end_date, category, description, status } = data
@@ -45,7 +49,7 @@ export const updateProjectDto = (data) => {
     }
 }
 
-export const status_update_dto = (data) => {
+export const statusUpdateDto = (data) => {
     const { status } = data
 
     return {

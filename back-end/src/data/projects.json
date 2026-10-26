@@ -1,67 +1,42 @@
 [
   {
-    "id": "770e8400-e29b-41d4-a716-446655440001",
     "project_name": "Kubiku",
-    "registered_at": "2026-09-01T08:30:00Z",
     "start_date": "2026-09-05",
     "end_date": null,
     "category": "development",
     "description": "Development of a rental platform with mobile frontend, REST API, authentication, property management and cloud storage.",
-    "status": "660e8400-e29b-41d4-a716-446655440002",
-    "created_by": "550e8400-e29b-41d4-a716-446655440001",
-    "updated_by": "550e8400-e29b-41d4-a716-446655440002",
-    "deleted_at": null
+    "status": "queued"
   },
   {
-    "id": "770e8400-e29b-41d4-a716-446655440002",
     "project_name": "TAX",
-    "registered_at": "2026-09-03T09:00:00Z",
     "start_date": "2026-09-10",
     "end_date": null,
     "category": "development",
     "description": "Development of a digital payment solution for taxis with QR codes and real-time payment confirmation.",
-    "status": "660e8400-e29b-41d4-a716-446655440002",
-    "created_by": "550e8400-e29b-41d4-a716-446655440001",
-    "updated_by": "550e8400-e29b-41d4-a716-446655440001",
-    "deleted_at": null
+    "status": "queued"
   },
   {
-    "id": "770e8400-e29b-41d4-a716-446655440003",
     "project_name": "Vila Mara Website",
-    "registered_at": "2026-08-15T10:00:00Z",
     "start_date": "2026-08-20",
     "end_date": "2026-09-15",
     "category": "development",
     "description": "Development of a business website for Vila Mara including hosting, domain configuration and Google Business integration.",
-    "status": "660e8400-e29b-41d4-a716-446655440003",
-    "created_by": "550e8400-e29b-41d4-a716-446655440005",
-    "updated_by": "550e8400-e29b-41d4-a716-446655440002",
-    "deleted_at": null
+    "status": "queued"
   },
   {
-    "id": "770e8400-e29b-41d4-a716-446655440004",
     "project_name": "Office LAN Restructuring",
-    "registered_at": "2026-09-10T11:00:00Z",
     "start_date": "2026-09-12",
     "end_date": null,
     "category": "networks",
     "description": "Restructuring of the client's local network, including data organization, shared folders, permissions, backup and network security.",
-    "status": "660e8400-e29b-41d4-a716-446655440002",
-    "created_by": "550e8400-e29b-41d4-a716-446655440002",
-    "updated_by": "550e8400-e29b-41d4-a716-446655440002",
-    "deleted_at": null
+    "status": "queued"
   },
   {
-    "id": "770e8400-e29b-41d4-a716-446655440005",
     "project_name": "Office Backup Implementation",
-    "registered_at": "2026-09-20T14:00:00Z",
     "start_date": null,
     "end_date": null,
     "category": "technical",
     "description": "Implementation of an automated backup strategy for the client's shared server data using external storage.",
-    "status": "660e8400-e29b-41d4-a716-446655440001",
-    "created_by": "550e8400-e29b-41d4-a716-446655440002",
-    "updated_by": "550e8400-e29b-41d4-a716-446655440001",
-    "deleted_at": null
+    "status": "queued"
   }
 ]

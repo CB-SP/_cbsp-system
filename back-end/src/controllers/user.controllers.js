@@ -1,13 +1,12 @@
 import { loginDto } from "../dtos/dtos.js"
 import { loginSchema } from "../validations/validations.js"
-import validationError from "../errors/validationError.js"
+import validationError from "../errors/validation.error.js"
 import * as services from "../services/user.services.js"
 
 export const login = async (req, res) => {
-    const loginData = loginDto(req.body)
-    const validateLoginData = validationError(loginSchema, loginData)
+    const credentials = validationError(loginSchema, loginDto(req.body))
 
-    const token = await services.login(validateLoginData)
+    const token = await services.login(credentials)
 
     res.status(200).json({
         "success": true,

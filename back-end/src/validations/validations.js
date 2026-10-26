@@ -14,7 +14,7 @@ export const loginSchema = z.object({
     type: z.enum(["co-founder", "employee"])
 })*/
 
-export const createProjectsSchema = z.object({
+export const createProjectSchema = z.object({
     project_name: z.string().trim().min(3),
     start_date: z.iso.date().nullable().optional(),
     end_date: z.iso.date().nullable().optional(),
@@ -23,7 +23,7 @@ export const createProjectsSchema = z.object({
     status: z.enum(["queued", "under negotiation", "closed", "in development", "completed", "out for delivery", "delivered", "on hold", "cancelled"]).default("queued").optional()
 })
 
-export const updateProjectsSchema = z.object({
+export const updateProjectSchema = z.object({
     project_name: z.string().trim().min(3),
     start_date: z.iso.date().nullable().optional(),
     end_date: z.iso.date().nullable().optional(),
@@ -31,6 +31,6 @@ export const updateProjectsSchema = z.object({
     description: z.string().trim().min(20)
 })
 
-export const status_update_schema = z.object({
+export const statusUpdateSchema = z.object({
     status: z.enum(["queued", "under negotiation", "closed", "in development", "completed", "out for delivery", "delivered", "on hold", "cancelled"])
 })
