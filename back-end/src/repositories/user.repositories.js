@@ -6,7 +6,7 @@ export const findByEmail = async (email) => {
         [email]
     )
 
-    return user[0]
+    return user
 }
 
 /*export const register = async (id, name, surname, email, password, role, type) => {

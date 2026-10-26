@@ -1,13 +1,12 @@
-import { createProjectDto, updateProjectDto, status_update_dto } from "../dtos/dtos.js"
-import { createProjectsSchema, updateProjectsSchema, status_update_schema } from "../validations/validations.js"
-import validationError from "../errors/validationError.js"
+import { createProjectDto, updateProjectDto, statusUpdateDto } from "../dtos/dtos.js"
+import { createProjectSchema, updateProjectSchema, statusUpdateSchema } from "../validations/validations.js"
+import validationError from "../errors/validation.error.js"
 import * as services from "../services/project.services.js"
 
 export const create = async (req, res) => {
-    const creationData = createProjectDto(req.body)
-    const creationValidateData = validationError(createProjectsSchema, creationData)
+    const project_data = validationError(createProjectSchema, createProjectDto(req.body))
 
-    const project = await services.create(creationValidateData, req.user.id)
+    const project = await services.create(project_data, req.user.id, req.user.id)
 
     res.status(200).json({
         "success": true,
@@ -27,10 +26,9 @@ export const getAll = async (req, res) => {
 }
 
 export const update = async (req, res) => {
-    const dataUpdate = updateProjectDto(req.body)
-    const dataUpdateValidated = validationError(updateProjectsSchema, dataUpdate)
+    const project_data = validationError(updateProjectSchema, updateProjectDto(req.body))
 
-    const project = await services.update(dataUpdateValidated, req.params.id, req.user.id)
+    const project = await services.update(project_data, req.params.id, req.user.id)
 
     res.status(200).json({
         "success": true,
@@ -49,16 +47,15 @@ export const drop = async (req, res) => {
     })
 }
 
-export const status_update = async (req, res) => {
-    const statusDto = status_update_dto(req.body)
-    const statusValidated = validationError(status_update_schema, statusDto)
+export const statusUpdate = async (req, res) => {
+    const project_status = validationError(statusUpdateSchema, statusUpdateDto(req.body))
 
-    const project_status_update = await services.status_update(statusValidated, req.params.id, req.user.id)
+    const project_status_updated = await services.statusUpdate(project_status, req.params.id, req.user.id)
 
     res.status(200).json({
         "success": true,
-        "message": `Projecto actualizado para o status ${project_status_update.status}`,
-        "data": project_status_update
+        "message": `Projecto actualizado para o status ${project_status_updated.status}`,
+        "data": project_status_updated
     })
 }
 
