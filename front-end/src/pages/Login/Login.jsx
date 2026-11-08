@@ -5,41 +5,44 @@ import Button from '../../components/Button'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { loginSchema } from '../../schemas/loginSchema'
-import { login } from '../../services/authService'
-import { useState } from 'react'
+import { useAuth } from '../../hooks/useAuth'
+import { useNavigate } from "react-router-dom";
+import { toast } from 'react-toastify'
 
 export default function Login() {
-    const [isLoading, setIsLoading] = useState(false)
-    const [error, setError] = useState(false)
+    const navigate = useNavigate()
+
+    const { login, isLoading } = useAuth()
+
 
     //Lógica React
     const {
         register,
         handleSubmit,
-        reset,
         formState: { errors, isSubmitting, isValid },
     } = useForm({
         resolver: zodResolver(loginSchema),
         mode: "onChange",
     })
 
-    const onSubmit = async (data) => {
+    const handleLogin = async (data) => {
         try {
-            setIsLoading(true)
-            setError("")
             const response = await login(data)
-            console.log(response)
 
-        } catch {
-            setError(error.message)
-        } finally {
-            setIsLoading(false)
+            toast.success("Login efectuado com sucesso!")
+            //console.log(response)
+
+            navigate("../Dashboard")
+
+            return response
+        } catch (error) {
+            toast.error("Ocorreu algum erro!")
         }
     }
 
-
     return (
         <section className={style.loginSection}>
+
             <div className={style.gradientArea}>
                 <div className={style.descArea}>
                     <div className={style.logoSystem}>
@@ -76,18 +79,18 @@ export default function Login() {
                     <p>Identificação segura para colaboradores geral@cbsp</p>
                 </div>
                 <hr />
-                <form autoComplete='off' onSubmit={handleSubmit(onSubmit)}>
+                <form autoComplete='off' onSubmit={handleSubmit(handleLogin)}>
                     <div className={style.inputs}>
                         <InputBox type="text" autoFill="email" placeholder="seuemail@gmail.com" id="email" text="Email" register={register} error={errors.email?.message} name="email" maxLength="30" />
 
 
-                        <InputBox type="password" autoFill="new-password" placeholder="Sua Senha" id="senha" text="Senha" register={register} error={errors.password?.message} name="password" maxLength="21" />
+                        <InputBox type="password" autoFill="new-password" placeholder="Sua Senha" id="senha" text="Senha" register={register} error={errors.password?.message} name="password" />
 
-                        <Button text="Acessar CBSP System" type="submit" />
+                        <Button text={isLoading ? "Autenticando..." : "Acessar CBSP System"} type="submit" disabled={isLoading} />
                     </div>
                 </form>
                 <div className={style.obsInfo}>
-                    <p>Acesso restrito a colaboradores autorizados CBSP. Lorem ipsum dolor sit amet consectetur adipisicing elit. </p>
+                    <p>Acesso restrito a colaboradores autorizados CBSP. </p>
                 </div>
             </div>
         </section>
