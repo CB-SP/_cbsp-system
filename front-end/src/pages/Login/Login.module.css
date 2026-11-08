@@ -1,4 +1,36 @@
 .loginSection {
+    .success {
+        color: var(--success);
+        position: absolute;
+        top: 20%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: var(--destructive);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: var(--border);
+        height: 70px;
+        width: 350px;
+        border-radius: var(--radius-sm);
+        box-shadow: 0 0 20px rgba(0, 0, 0, .4);
+    }
+
+    .error {
+        position: absolute;
+        top: 20%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: var(--destructive);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: var(--border);
+        height: 70px;
+        width: 350px;
+        border-radius: var(--radius-sm);
+        box-shadow: 0 0 20px rgba(0, 0, 0, .4); 
+    }
 
     @media screen and (max-width: 990px) {
         position: absolute;
@@ -53,7 +85,7 @@
             flex-direction: column;
             gap: 10px;
 
-            .logoSystem span{
+            .logoSystem span {
                 color: #87A8EC;
             }
         }
@@ -122,7 +154,7 @@
             flex-direction: column;
             gap: 10px;
 
-            .passInput{
+            .passInput {
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
