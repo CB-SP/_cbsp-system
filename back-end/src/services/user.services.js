@@ -14,7 +14,7 @@ export const login = async (credentials) => {
         throw new AppError("Usuário não encontrado", 400)
     }
 
-    const { id, name, role, hash } = user
+    const { id, name, role, hash } = user[0]
 
     const is_password_valid = await bcrypt.compare(password, hash)
 
