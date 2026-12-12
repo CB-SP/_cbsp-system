@@ -1,7 +1,7 @@
 import AppError from "../errors/AppError.js"
 import * as repositories from "../repositories/user.repositories.js"
 import bcrypt from "bcrypt"
-//import { randomUUID } from "node:crypto"
+import { randomUUID } from "node:crypto"
 import jwt from "jsonwebtoken"
 import { JWT_SECRET } from "../config/config.js"
 
@@ -31,7 +31,7 @@ export const login = async (credentials) => {
     return token
 }
 
-/*export const register = async (data) => {
+export const register = async (data) => {
     const { name, surname, email, password, role, type } = data
     const id = randomUUID()
 
@@ -40,4 +40,12 @@ export const login = async (credentials) => {
     const user = await repositories.register(id, name, surname, email, hash, role, type)
 
     return user
-}*/
+}
+
+export const getAll = async () => {
+    const users = await repositories.getAll()
+
+    console.log(users[0])
+
+    return users[0]
+}

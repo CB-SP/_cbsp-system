@@ -5,14 +5,14 @@ export const loginSchema = z.object({
     password: z.string().trim().min(8)
 }).strict()
 
-/*export const registerSchema = z.object({
+export const registerSchema = z.object({
     name: z.string().trim(),
     surname: z.string().trim(),
     email: z.email(),
     password: z.string().trim().min(8),
     role: z.enum(["admin", "technical", "financial", "administrative", "commercial", "marketer"]),
     type: z.enum(["co-founder", "employee"])
-})*/
+})
 
 export const createProjectSchema = z.object({
     project_name: z.string().trim().min(3),
