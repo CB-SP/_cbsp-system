@@ -9,7 +9,7 @@ export const loginDto = (data) => {
     }
 }
 
-/*export const registerDto = (data) => {
+export const registerDto = (data) => {
     const { name, surname, email, password, role, type } = data
 
     return {
@@ -20,7 +20,7 @@ export const loginDto = (data) => {
         "role": role,
         "type": type
     }
-}*/
+}
 
 //########## PROJECT DTOS ##########
 

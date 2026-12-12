@@ -5,6 +5,7 @@ import * as controllers from "../controllers/user.controllers.js"
 const router = Router()
 
 router.post("/login", asyncHandler(controllers.login))
-//router.post("/register", async_handler(controllers.register))
+router.post("/register", asyncHandler(controllers.register))
+router.get("/all", asyncHandler(controllers.getAll))
 
 export default router
