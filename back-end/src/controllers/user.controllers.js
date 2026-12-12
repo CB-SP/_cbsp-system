@@ -1,5 +1,5 @@
-import { loginDto } from "../dtos/dtos.js"
-import { loginSchema } from "../validations/validations.js"
+import { loginDto, registerDto } from "../dtos/dtos.js"
+import { loginSchema, registerSchema } from "../validations/validations.js"
 import validationError from "../errors/validation.error.js"
 import * as services from "../services/user.services.js"
 
@@ -15,7 +15,7 @@ export const login = async (req, res) => {
     })
 }
 
-/*export const register = async (req, res) => {
+export const register = async (req, res) => {
     const registerData = registerDto(req.body)
     const validateRegisterData = validationError(registerSchema, registerData)
 
@@ -26,4 +26,13 @@ export const login = async (req, res) => {
         "message": "Usuário criado com sucesso",
         "token": user
     })
-}*/
+}
+
+export const getAll = async (req, res) => {
+    const users = await services.getAll()
+
+    res.status(200).json({
+        "success": true,
+        "users": users
+    })
+}

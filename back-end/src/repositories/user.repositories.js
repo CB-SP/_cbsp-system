@@ -9,11 +9,19 @@ export const findByEmail = async (email) => {
     return user
 }
 
-/*export const register = async (id, name, surname, email, password, role, type) => {
+export const register = async (id, name, surname, email, password, role, type) => {
     const [row] = await pool.execute(
         "INSERT INTO users (id, name, surname, email, password, role, type) VALUES (UUID_TO_BIN(?), ?, ?, ?, ?, ?, ?)",
         [id, name, surname, email, password, role, type]
     )
 
     return row
-}*/
+}
+
+export const getAll = async () => {
+    const [row] = await pool.execute(
+        "SELECT * FROM users"
+    )
+
+    return row
+}
